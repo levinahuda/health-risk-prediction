@@ -14,7 +14,7 @@ Project berfokus pada perbandingan performa beberapa model klasifikasi serta pen
 |Levina Zahrathul Huda|5054251033|
 |Rayhan Lutfi Hakim|5054251043|
 
-## 2. Dataset
+## 3. Dataset
 [Dataset](https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data) yang digunakan dalam project ini adalah **Health Risk Prediction (Anonymized Real Data)** yang tersedia di Kaggle.
 | Informasi | Keterangan |
 |---|---|
@@ -51,7 +51,7 @@ Target variable yang digunakan adalah `Risk_Level`, yang terdiri dari empat kela
 
 Distribusi kelas pada dataset relatif seimbang, dengan rasio kelas terbanyak dan tersedikit sekitar 1.91 : 1.
 
-## 3. Model Machine Learning
+## 4. Model Machine Learning
 Model dan konfigurasi yang direncanakan untuk dibandingkan yaitu:
 1. Logistic Regression
 2. K-Nearest Neighbors (KNN)
@@ -61,7 +61,7 @@ Model dan konfigurasi yang direncanakan untuk dibandingkan yaitu:
 6. Logistic Regression + Bagging Tree + CatBoost
 7. Logistic Regression + ExtraTrees + CatBoost
 
-## 4. Metodologi
+## 5. Metodologi
 Project dilakukan melalui beberapa tahapan berikut.
 1. Dataset Loading
 2. Exploratory Data Analysis (EDA)
@@ -76,22 +76,22 @@ Project dilakukan melalui beberapa tahapan berikut.
 
 Pembagian data menggunakan rasio 80:20 secara stratified. Eksperimen pengembangan model menggunakan data latih dengan Stratified 5-Fold Cross Validation.
    
-## 5. Skenario Eksperimen
+## 6. Skenario Eksperimen
 Project ini mencakup beberapa skenario eksperimen.
 
-### 5.1 Baseline
+### 6.1 Baseline
 - Menguji model menggunakan parameter default.
 - Menggunakan seluruh predictor features yang tersedia.
 - Menggunakan F1-macro sebagai metrik utama.
 
-### 5.2 Perbandingan Skema Validasi
+### 6.2 Perbandingan Skema Validasi
 Membandingkan performa dan kestabilan model menggunakan beberapa skema validasi:
 - Holdout
 - K-Fold Cross Validation
 - Stratified K-Fold Cross Validation
 - Repeated Stratified K-Fold Cross Validation
 
-### 5.3 Perbandingan Metrik Evaluasi
+### 6.3 Perbandingan Metrik Evaluasi
 Membandingkan hasil evaluasi model menggunakan beberapa metrik untuk menganalisis apakah model dengan peringkat terbaik tetap sama ketika metrik evaluasi diubah. Metrik yang digunakan pada skenario ini yaitu:
 - F1-macro
 - Accuracy
@@ -102,20 +102,12 @@ Membandingkan hasil evaluasi model menggunakan beberapa metrik untuk menganalisi
 - ROC-AUC
 - PR-AUC
 
-### 5.4 Hyperparameter Tuning
+### 6.4 Hyperparameter Tuning
 
 - Melakukan hyperparameter tuning menggunakan GridSearchCV.
 - Menentukan parameter terbaik berdasarkan hasil validasi pada training data.
 - Membandingkan performa model setelah tuning dengan hasil baseline.
 - Menggunakan testing data secara terpisah untuk final evaluation.
-
-## 6. Perbandingan dengan NEWS2
-
-NEWS2 (National Early Warning Score 2) digunakan sebagai non-Machine Learning reference untuk dibandingkan dengan hasil model klasifikasi. Project ini akan menganalisis hubungan antara label `Risk_Level` pada dataset dan kategori risiko yang dihasilkan berdasarkan aturan NEWS2.
-
-Pemeriksaan awal menunjukkan kecocokan label dataset dengan aturan NEWS2 sebesar 98,7% pada aturan yang diuji. Temuan ini menjadi pertimbangan penting dalam menginterpretasikan hasil model.
-
-Performa model yang tinggi tidak secara langsung menunjukkan kemampuan memprediksi kondisi klinis pasien, karena model mungkin hanya mempelajari kembali aturan yang digunakan untuk membentuk label dataset.
 
 ## 7. Tools dan Library
 - Python
@@ -130,3 +122,11 @@ Performa model yang tinggi tidak secara langsung menunjukkan kemampuan mempredik
 ## 8. Referensi
 Health Risk Prediction (Anonymized Real Data). Kaggle.  
 https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data
+
+## Quick Access
+
+| Resource | Description |
+|---|---|
+| [Dataset](data/Health_Risk_Dataset.csv) | Dataset yang digunakan |
+| [Notebook](notebooks/Final_Project_Machine_learning.ipynb) | Implementasi machine learning |
+| [Flowchart](docs/flowchart.png) | Diagram alur penelitian |
