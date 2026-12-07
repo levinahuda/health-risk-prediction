@@ -5,6 +5,15 @@ Project ini menggunakan Machine Learning untuk mengklasifikasikan tingkat risiko
 
 Project berfokus pada perbandingan performa beberapa model klasifikasi serta pengaruh metode evaluasi terhadap hasil dan konsistensi peringkat model. Selain itu, project ini menganalisis apakah model dengan performa terbaik tetap sama ketika skema validasi dan metrik evaluasi yang digunakan berbeda.
 
+## 2. Anggota Kelompok
+|Anggota|NRP|
+|---|---|
+|Muhammad Zaki Nanda Wahyudi|5054251007|
+|Evina Fitriyani|5054251013|
+|Muhammad Rafie Safaraz Barus|5054251014|
+|Levina Zahrathul Huda|5054251033|
+|Rayhan Lutfi Hakim|5054251043|
+
 ## 2. Dataset
 [Dataset](https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data) yang digunakan dalam project ini adalah **Health Risk Prediction (Anonymized Real Data)** yang tersedia di Kaggle.
 | Informasi | Keterangan |
