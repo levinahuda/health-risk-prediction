@@ -84,12 +84,12 @@ Project ini mencakup beberapa skenario eksperimen.
 - Menggunakan seluruh predictor features yang tersedia.
 - Menggunakan F1-macro sebagai metrik utama.
 
-### 6.2 Perbandingan Skema Validasi
-Membandingkan performa dan kestabilan model menggunakan beberapa skema validasi:
-- Holdout
-- K-Fold Cross Validation
-- Stratified K-Fold Cross Validation
-- Repeated Stratified K-Fold Cross Validation
+### 6.2 Eksperimen Scaling, Encoding, Imbalance, dan Jumlah Data Latih
+Melakukan eksperimen untuk menganalisis pengaruh tahapan preprocessing dan variasi jumlah data train terhadap performa model machine learning. Eksperimen ini mencakup:
+- Scaling
+- Encoding
+- Imbalance
+- Jumlah Data Latih
 
 ### 6.3 Perbandingan Metrik Evaluasi
 Membandingkan hasil evaluasi model menggunakan beberapa metrik untuk menganalisis apakah model dengan peringkat terbaik tetap sama ketika metrik evaluasi diubah. Metrik yang digunakan pada skenario ini yaitu:
