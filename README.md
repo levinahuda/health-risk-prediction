@@ -1,58 +1,39 @@
 # Final Project Kelompok 4: Health Risk Prediction (Anonymized Real Data)
+Project ini menggunakan Machine Learning untuk mengklasifikasikan tingkat risiko kesehatan pasien berdasarkan data tanda vital. Kami membandingkan beberapa model klasifikasi dan melakukan eksperimen untuk melihat pengaruh preprocessing serta hyperparameter terhadap hasil prediksi. 
 
-# 1. Overview
-Project ini menggunakan Machine Learning untuk mengklasifikasikan tingkat risiko kesehatan pasien berdasarkan data tanda vital. Model akan memprediksi empat kategori risiko, yaitu Normal, Low, Medium, dan High.
+Klasifikasi dilakukan ke dalam empat tingkat risiko, yaitu Normal, Low, Medium, dan High.
 
-Project berfokus pada perbandingan performa beberapa model klasifikasi serta pengaruh metode evaluasi terhadap hasil dan konsistensi peringkat model. Selain itu, project ini menganalisis apakah model dengan performa terbaik tetap sama ketika skema validasi dan metrik evaluasi yang digunakan berbeda.
+## Overview
+Project ini tidak hanya membandingkan skor antar-model, tetapi juga menguji beberapa konfigurasi preprocessing, melakukan hyperparameter tuning, dan menganalisis hasil prediksi pada data testing. NEWS2 digunakan sebagai pembanding berbasis aturan untuk melihat keterkaitan hasil klasifikasi dengan penilaian risiko berdasarkan tanda vital.
 
-## 2. Anggota Kelompok
-|Anggota|NRP|
-|---|---|
-|Muhammad Zaki Nanda Wahyudi|5054251007|
-|Evina Fitriyani|5054251013|
-|Muhammad Rafie Safaraz Barus|5054251014|
-|Levina Zahrathul Huda|5054251033|
-|Rayhan Lutfi Hakim|5054251043|
-
-## 3. Dataset
-[Dataset](https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data) yang digunakan dalam project ini adalah **Health Risk Prediction (Anonymized Real Data)** yang tersedia di Kaggle.
+## Dataset
+[Dataset](https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data) yang digunakan adalah **Health Risk Prediction (Anonymized Real Data)** dari Kaggle.
 | Informasi | Keterangan |
 |---|---|
-| Source | Kaggle |
-| Number of Samples | 1,000 |
-| Number of Columns | 10 |
+| Total Samples | 1,000 |
+| Total Columns | 10 |
 | Predictor Features | 8 |
 | Target Variable | `Risk_Level` |
-| Classification Type | Multiclass Classification |
-| Number of Classes | 4 |
+| Learning Type | Supervised Learning |
+| Task | Multiclass Classification |
+| Classes | 4 |
 
 ### Fitur Dataset
 | Fitur | Deskripsi |
 |---|---|
 | `Respiratory_Rate` | Laju pernapasan (kali per menit) |
 | `Oxygen_Saturation` | Saturasi oksigen (%) |
-| `O2_Scale` | Skala penilaian oksigen |
+| `O2_Scale` | Skala penilaian saturasi oksigen |
 | `Systolic_BP` | Tekanan darah sistolik (mmHg) |
 | `Heart_Rate` | Denyut jantung (kali per menit) |
 | `Temperature` | Suhu tubuh (°C) |
 | `Consciousness` | Tingkat kesadaran |
 | `On_Oxygen` | Status penggunaan oksigen tambahan |
 
-Fitur `Patient_ID` merupakan identifier sehingga tidak digunakan sebagai predictor feature dalam proses training model.
+Fitur `Patient_ID` merupakan identifier sehingga tidak digunakan sebagai predictor feature.
 
-### Target classes
-Target variable yang digunakan adalah `Risk_Level`, yang terdiri dari empat kelas risiko kesehatan.
-| Class | Risk Level |
-|---|---|
-| `Normal` | Normal |
-| `Low` | Low |
-| `Medium` | Medium |
-| `High` | High |
-
-Distribusi kelas pada dataset relatif seimbang, dengan rasio kelas terbanyak dan tersedikit sekitar 1.91 : 1.
-
-## 4. Model Machine Learning
-Model dan konfigurasi yang direncanakan untuk dibandingkan yaitu:
+## Models and Experiments
+Model atau konfigurasi yang dibandingkan yaitu:
 1. Logistic Regression
 2. K-Nearest Neighbors (KNN)
 3. Support Vector Machine (SVM)
@@ -61,72 +42,39 @@ Model dan konfigurasi yang direncanakan untuk dibandingkan yaitu:
 6. Logistic Regression + Bagging Tree + CatBoost
 7. Logistic Regression + ExtraTrees + CatBoost
 
-## 5. Metodologi
-Project dilakukan melalui beberapa tahapan berikut.
-1. Dataset Loading
-2. Exploratory Data Analysis (EDA)
-3. Data Preprocessing
-4. Stratified Train-Test Split
-5. Model Implementation
-6. Experimental Evaluation
-7. Hyperparameter Tuning
-8. Error Analysis
-9. Feature Importance Analysis
-10. Final Model Evaluation
-
-Pembagian data menggunakan rasio 80:20 secara stratified. Eksperimen pengembangan model menggunakan data latih dengan Stratified 5-Fold Cross Validation.
+Eksperimen dilakukan melalui beberapa tahap, yaitu:
+1. Baseline Comparison
+2. Preprocessing Experiments
+3. Learning Curve
+4. Best Setup Selection
+5. Hyperparameter Tuning
+6. Final Evaluation
+7. NEWS2 Comparison
+8. Feature Importance
    
-## 6. Skenario Eksperimen
-Project ini mencakup beberapa skenario eksperimen.
+## Results
+Pada baseline dengan Stratified 5-Fold Cross-Validation pada data latih, Logistic Regression + CatBoost dan Logistic Regression + ExtraTrees + CatBoost memperoleh F1-macro tertinggi sebesar 0.9742, sementara SVM berada cukup dekat dengan nilai 0.9732. Setelah preprocessing selection dan hyperparameter tuning, SVM memperoleh hasil terbaik pada testing set.
 
-### 6.1 Baseline
-- Menguji model menggunakan parameter default.
-- Menggunakan seluruh predictor features yang tersedia.
-- Menggunakan F1-macro sebagai metrik utama.
+| Metrik | SVM |
+| --- | --- |
+|F1-macro|0.9865|
+|Accuracy|0.9850|
+|QWK|0.9931|
+|Under-Triage Rate|0.0100|
 
-### 6.2 Eksperimen Scaling, Encoding, Imbalance, dan Jumlah Data Latih
-Melakukan eksperimen untuk menganalisis pengaruh tahapan preprocessing dan variasi jumlah data train terhadap performa model machine learning. Eksperimen ini mencakup:
-- Scaling
-- Encoding
-- Imbalance
-- Jumlah Data Latih
+Dari 200 sampel testing, terdapat 3 kesalahan prediksi, terdiri dari 2 under-triage (Medium diprediksi Low) dan 1 over-triage (Low diprediksi Medium). Eksperimen juga menunjukkan bahwa scaling berpengaruh besar terhadap beberapa model, terutama SVM dan KNN. Sementara itu, penanganan imbalance tidak memberikan peningkatan yang konsisten karena distribusi kelas dataset relatif seimbang.
 
-### 6.3 Perbandingan Metrik Evaluasi
-Membandingkan hasil evaluasi model menggunakan beberapa metrik untuk menganalisis apakah model dengan peringkat terbaik tetap sama ketika metrik evaluasi diubah. Metrik yang digunakan pada skenario ini yaitu:
-- F1-macro
-- Accuracy
-- Precision
-- Recall
-- QWK
-- Under-triage rate 
-- ROC-AUC
-- PR-AUC
+Pembahasan hasil eksperimen secara lebih rinci tersedia di [Experiments](https://github.com/levinahuda/health-risk-prediction/blob/main/docs/Experiments.md).
 
-### 6.4 Hyperparameter Tuning
+## Team Members
+|Anggota|NRP|
+|---|---|
+|Muhammad Zaki Nanda Wahyudi|5054251007|
+|Evina Fitriyani|5054251013|
+|Muhammad Rafie Safaraz Barus|5054251014|
+|Levina Zahrathul Huda|5054251033|
+|Rayhan Lutfi Hakim|5054251043|
 
-- Melakukan hyperparameter tuning menggunakan GridSearchCV.
-- Menentukan parameter terbaik berdasarkan hasil validasi pada training data.
-- Membandingkan performa model setelah tuning dengan hasil baseline.
-- Menggunakan testing data secara terpisah untuk final evaluation.
-
-## 7. Tools dan Library
-- Python
-- Google Colab
-- pandas
-- NumPy
-- scikit-learn
-- CatBoost
-- Matplotlib
-- Seaborn
-
-## 8. Referensi
+## References
 Health Risk Prediction (Anonymized Real Data). Kaggle.  
 https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data
-
-## Quick Access
-
-| Resource | Description |
-|---|---|
-| [Dataset](data/Health_Risk_Dataset.csv) | Dataset yang digunakan |
-| [Notebook](notebooks/Final_Project_Machine_learning.ipynb) | Implementasi machine learning |
-| [Flowchart](docs/flowchart.png) | Diagram alur penelitian |
