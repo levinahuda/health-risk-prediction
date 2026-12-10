@@ -53,7 +53,7 @@ Eksperimen dilakukan melalui beberapa tahap, yaitu:
 8. Feature Importance
    
 ## Results
-Pada baseline dengan Stratified 5-Fold Cross-Validation pada data latih, Logistic Regression + CatBoost dan Logistic Regression + ExtraTrees + CatBoost memperoleh F1-macro tertinggi sebesar 0.9742, sementara SVM berada cukup dekat dengan nilai 0.9732. Setelah preprocessing selection dan hyperparameter tuning, SVM memperoleh hasil terbaik pada testing set.
+Pada baseline dengan Stratified 5-Fold Cross-Validation pada data latih, Logistic Regression + CatBoost dan Logistic Regression + ExtraTrees + CatBoost memperoleh F1-macro tertinggi sebesar 0.9742, sementara SVM berada cukup dekat dengan nilai 0.9732. Setelah preprocessing selection dan hyperparameter tuning, SVM memperoleh hasil tertinggi pada testing set.
 
 | Metrik | SVM |
 | --- | --- |
