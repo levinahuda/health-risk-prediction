@@ -2,7 +2,7 @@
 Dokumentasi ini berisi tahapan eksperimen yang dilakukan pada project Health Risk Prediction. Eksperimen dilakukan berdasarkan 1.000 sampel data tanda vital, mulai dari baseline hingga evaluasi akhir.
 
 ## 1. Baseline Model Comparison
-Pengujian awal dilakukan menggunakan tujuh model dengan parameter default dan preprocessing awal berupa StandardScaler serta One-Hot Encoding. Evaluasi menggunakan Stratified 5-Fold Cross Validation pada data training, dengan F1-macro sebagai metrik utama.
+Pengujian awal dilakukan menggunakan tujuh model dengan konfigurasi baseline dan preprocessing awal berupa StandardScaler serta One-Hot Encoding. Evaluasi menggunakan Stratified 5-Fold Cross Validation pada data training, dengan F1-macro sebagai metrik utama.
 
 | Model | F1-macro |
 |---|---:|
@@ -62,7 +62,7 @@ Hasil scaling, encoding, dan imbalance handling kemudian dikombinasikan untuk me
 | Logistic Regression | StandardScaler + Ordinal ACVPU + No Handling | 0.9678 |
 | SVM | StandardScaler + Ordinal ACVPU + Oversampling | 0.9754 |
 | KNN | StandardScaler + No Consciousness + No Handling | 0.9575 |
-| Decision Tree | Class Weight Balanced | 0.9041 |
+| Decision Tree | StandardScaler + One-Hot + Class Weight Balanced | 0.9041 |
 | LogReg + Bagging + CatBoost | RobustScaler + Ordinal ACVPU + Class Weight | 0.9716 |
 | LogReg + CatBoost | StandardScaler + One-Hot + Oversampling | 0.9747 |
 | LogReg + ExtraTrees + CatBoost | MinMaxScaler + One-Hot + Class Weight | 0.9770 |
@@ -112,11 +112,11 @@ Under-Triage Rate (UTR) menunjukkan proporsi sampel yang diprediksi memiliki tin
 
 SVM memperoleh hasil terbaik berdasarkan F1-macro, Accuracy, QWK, dan UTR pada testing set. Seluruh kesalahan prediksi hanya terjadi pada kelas yang berdekatan.
 
-Pada testing set, empat kesalahan NEWS2 terjadi pada kasus dengan O2 Scale 2 tanpa penggunaan oksigen tambahan. NEWS2 mengklasifikasikan kasus tersebut sebagai Low, sedangkan label dataset adalah Medium. SVM berhasil memprediksi keempat kasus tersebut sesuai label dataset. Tiga kesalahan prediksi SVM lainnya hanya terjadi pada kelas risiko yang berdekatan.
+Pada testing set, empat kesalahan NEWS2 terjadi pada kasus dengan O2 Scale 2 tanpa penggunaan oksigen tambahan. NEWS2 mengklasifikasikan kasus tersebut sebagai Low, sedangkan label dataset adalah Medium. SVM berhasil memprediksi keempat kasus tersebut sesuai label dataset. Sementara itu, SVM memiliki 3 kesalahan prediksi pada testing set, dan seluruhnya terjadi pada kelas risiko yang berdekatan.
 
 ## 6. NEWS2 Comparison
 
-NEWS2 digunakan sebagai pembanding berbasis aturan untuk melihat hubungan antara label dataset dan penilaian risiko berdasarkan tanda vital. Pada pemeriksaan awal, aturan NEWS2 cocok dengan 987 dari 1.000 label dataset. Ketika perhitungan skor O2 Scale 2 dimodifikasi sehingga poin tetap diberikan tanpa mempertimbangkan penggunaan oksigen tambahan, kesesuaian meningkat menjadi 1.000 dari 1.000 label. Temuan ini mengindikasikan bahwa label dataset kemungkinan dibentuk menggunakan aturan yang sangat dekat dengan NEWS2, tetapi memiliki perbedaan pada penanganan O2 Scale 2.
+NEWS2 digunakan sebagai pembanding berbasis aturan untuk melihat hubungan antara label dataset dan penilaian risiko berdasarkan tanda vital. Pada pemeriksaan awal, aturan NEWS2 cocok dengan 987 dari 1.000 label dataset. Ketika perhitungan skor O2 Scale 2 dimodifikasi dengan tidak lagi mempertimbangkan penggunaan oksigen tambahan sebagai syarat pemberian poin, kesesuaian meningkat menjadi 1.000 dari 1.000 label. Temuan ini mengindikasikan bahwa label dataset kemungkinan dibentuk menggunakan aturan yang sangat dekat dengan NEWS2, tetapi memiliki perbedaan pada penanganan O2 Scale 2.
 
 ## 7. Feature Importance
 
