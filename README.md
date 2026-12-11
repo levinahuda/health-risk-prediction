@@ -4,7 +4,7 @@ Project ini menggunakan Machine Learning untuk mengklasifikasikan tingkat risiko
 Klasifikasi dilakukan ke dalam empat tingkat risiko, yaitu Normal, Low, Medium, dan High.
 
 ## Overview
-Project ini tidak hanya membandingkan skor antar-model, tetapi juga menguji beberapa konfigurasi preprocessing, melakukan hyperparameter tuning, dan menganalisis hasil prediksi pada data testing. NEWS2 digunakan sebagai pembanding berbasis aturan untuk melihat keterkaitan hasil klasifikasi dengan penilaian risiko berdasarkan tanda vital.
+Project ini tidak hanya membandingkan skor antar-model, tetapi juga menguji beberapa konfigurasi preprocessing, melakukan hyperparameter tuning, dan menganalisis hasil prediksi menggunakan 5-Fold Out-of-Fold Cross-Validation pada data training. Informasi tentang NEWS2 digunakan sebagai konteks untuk memahami label tingkat risiko pada dataset
 
 ## Dataset
 [Dataset](https://www.kaggle.com/datasets/ludocielbeckett/health-risk-prediction-anonymized-real-data) yang digunakan adalah **Health Risk Prediction (Anonymized Real Data)** dari Kaggle.
