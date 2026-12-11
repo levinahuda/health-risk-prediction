@@ -53,18 +53,20 @@ Eksperimen dilakukan melalui beberapa tahap, yaitu:
 8. Feature Importance
    
 ## Results
-Pada baseline dengan Stratified 5-Fold Cross-Validation pada data training, Logistic Regression + CatBoost dan Logistic Regression + ExtraTrees + CatBoost memperoleh F1-macro tertinggi sebesar 0.9742, sementara SVM berada cukup dekat dengan nilai 0.9732. 
+Pada baseline dengan Stratified 5-Fold Cross-Validation pada data training, Logistic Regression + CatBoost dan Logistic Regression + ExtraTrees + CatBoost memperoleh F1-macro tertinggi sebesar 0.9742, sementara SVM berada cukup dekat dengan nilai 0.9732.
 
-Setelah preprocessing selection dan hyperparameter tuning, model dievaluasi menggunakan testing set sebanyak 200 sampel yang telah dipisahkan sejak awal. SVM memperoleh hasil tertinggi pada evaluasi tersebut dengan rincian berikut:
+Setelah preprocessing selection dan hyperparameter tuning, seluruh model dievaluasi menggunakan 5-Fold Out-of-Fold (OOF) Cross-Validation pada 800 sampel data training. Logistic Regression + ExtraTrees + CatBoost dan SVM memperoleh F1-macro tertinggi yang sama, yaitu 0.9775. Namun, Logistic Regression + ExtraTrees + CatBoost dipilih sebagai model terbaik karena memiliki Under-Triage Rate (UTR) yang lebih rendah.
 
-| Metrik | SVM |
+| Metrik | LogReg + ExtraTrees + CatBoost |
 | --- | --- |
-|F1-macro|0.9865|
-|Accuracy|0.9850|
-|QWK|0.9931|
-|Under-Triage Rate|0.0100|
+|F1-macro|0.9775|
+|Accuracy|0.9762
+|QWK|0.9890|
+|Under-Triage Rate|0.0112|
 
-Dari 200 sampel testing, terdapat 3 kesalahan prediksi, terdiri dari 2 under-triage (Medium diprediksi Low) dan 1 over-triage (Low diprediksi Medium). Eksperimen juga menunjukkan bahwa scaling berpengaruh besar terhadap beberapa model, terutama SVM dan KNN. Sementara itu, penanganan imbalance tidak memberikan peningkatan yang konsisten karena distribusi kelas dataset relatif seimbang.
+Dari 800 sampel data training, terdapat 19 kesalahan prediksi, terdiri dari 9 under-triage dan 10 over-triage. Seluruh kesalahan prediksi terjadi pada kelas yang berdekatan, tanpa ditemukan kesalahan ekstrem dengan jarak dua tingkat risiko atau lebih.
+
+Eksperimen juga menunjukkan bahwa scaling berpengaruh besar terhadap beberapa model, terutama SVM dan KNN. Sementara itu, penanganan imbalance tidak memberikan peningkatan yang konsisten karena distribusi kelas dataset relatif seimbang.
 
 Pembahasan hasil eksperimen secara lebih rinci tersedia di [Experiments](https://github.com/levinahuda/health-risk-prediction/blob/main/docs/Experiments.md).
 
