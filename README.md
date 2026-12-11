@@ -49,7 +49,7 @@ Eksperimen dilakukan melalui beberapa tahap, yaitu:
 4. Best Setup Selection
 5. Hyperparameter Tuning
 6. Final Evaluation
-7. NEWS2 Comparison
+7. NEWS2
 8. Feature Importance
    
 ## Results
