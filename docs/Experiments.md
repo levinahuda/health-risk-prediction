@@ -111,7 +111,7 @@ Under-Triage Rate (UTR) menunjukkan proporsi sampel yang diprediksi memiliki tin
 
 LogReg + ExtraTrees + CatBoost memperoleh F1-macro tertinggi bersama SVM. Seluruh kesalahan prediksi pada model terbaik hanya terjadi pada kelas yang berdekatan. Tidak ditemukan kesalahan ekstrem seperti kesalahan dengan jarak dua tingkat risiko atau lebih.
 
-## 6. NEWS2 Comparison
+## 6. NEWS2
 Dataset yang digunakan memiliki label tingkat risiko yang berbasis NEWS2, sebagaimana dijelaskan pada bagian interpretasi label di notebook. Namun, notebook tidak melakukan perhitungan dan perbandingan langsung antara hasil klasifikasi NEWS2 dengan label dataset. Oleh karena itu, belum terdapat hasil kuantitatif yang dapat digunakan untuk menyimpulkan tingkat kesesuaian aturan NEWS2 dengan label dataset maupun pengaruh O2 Scale 2 terhadap pembentukan label.
 
 ## 7. Feature Importance
